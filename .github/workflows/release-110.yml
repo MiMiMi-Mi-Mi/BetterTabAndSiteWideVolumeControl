@@ -2,7 +2,7 @@ name: Publish signed 1.1.0
 on:
   push:
     branches: [main]
-    paths: ['releases/BetterTabAndSiteWideVolumeControl-1.1.0.xpi']
+    paths: ['.github/workflows/release-110.yml']
 permissions: {}
 jobs:
   verify:
@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
           file=BetterTabAndSiteWideVolumeControl-1.1.0.xpi
           for asset in "$file" SHA256SUMS v1.1.0.md; do
-            gh api "repos/$GH_REPO/contents/releases/$asset?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$asset"
+            gh api "repos/$GH_REPO/contents/releases/$asset?ref=$GITHUB_SHA" --jq '.content' | base64 --decode > "$asset"
           done
           echo "1198c51962868bfe602b5c4f779ecc6acfc4e2ee8ed6b29a40285f0893d64f10  $file" | cmp - SHA256SUMS
           sha256sum -c SHA256SUMS
