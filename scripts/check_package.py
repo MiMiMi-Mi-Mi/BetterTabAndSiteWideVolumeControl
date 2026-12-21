@@ -32,7 +32,14 @@ def compare(path: Path) -> None:
             raise ValueError(f"Missing {sorted(missing)!r}, unexpected {sorted(extra)!r}")
         for name, source in expected.items():
             info = archive.getinfo(name)
-            if info.file_size != source.stat().st_size or archive.read(info) != source.read_bytes():
+            # AMO reformats manifest.json. Accept only the exact original or
+            # its deterministic two-space rendering, including key order.
+            expected_bytes = source.read_bytes()
+            if name == "manifest.json" and path.suffix.lower() == ".xpi":
+                formatted = json.dumps(json.loads(expected_bytes), indent=2).encode()
+                if info.file_size == len(formatted) and archive.read(info) == formatted:
+                    continue
+            if info.file_size != len(expected_bytes) or archive.read(info) != expected_bytes:
                 raise ValueError(f"Changed file: {name}")
     manifest = json.loads((SOURCE / "manifest.json").read_text(encoding="utf-8"))
     print(f"Matched {len(expected)} files for version {manifest['version']}.")

@@ -13,10 +13,14 @@ The packaged extension was loaded temporarily in Firefox ESR 153.8.0 on Linux. A
 
 ## Scope
 
-The popup was tested as an extension page with the active tab supplied by a harness. The private flag was simulated. Full toolbar interaction, actual private windows, restart with a signed install, live YouTube, DRM playback and cross-browser support remain unverified. No CPU or memory benchmark was performed.
+The popup was tested as an extension page with the active tab supplied by a harness. The private flag was simulated. Full toolbar interaction, actual private windows, live YouTube, DRM playback and cross-browser support remain unverified. No CPU or memory benchmark was performed.
 
 ## Privacy checks
 
 A browser HTTP observer saw zero requests attributed to this extension while testing local pages, rules, volume changes and navigation. The browser and pages also made their own requests. The observer checked HTTP(S) attribution, not all browser traffic. The static tests flag common networking and remote-resource APIs and cannot establish the absence of all future leaks.
 
 A temporary 1.0.2 installation saved a 42% rule from a URL with a path and query. Loading 1.1.0 over it in the same profile retained only the hostname and level. The harness tested cancellation and acceptance of Delete all rules with simulated confirmation responses. The saved list emptied and a 25% tab override remained active.
+
+## Signed release verification
+
+Firefox ESR 153.8.0 on Linux accepted the original 1.1.0 XPI as a permanent installation with signature enforcement enabled. Firefox reported the signed state and an active extension before and after a clean restart in the same profile. A saved 42% example.org rule persisted. Eleven payload files were byte-identical to src/. The manifest matched exactly after deterministic JSON formatting. Five additional files contained Mozilla signing metadata.

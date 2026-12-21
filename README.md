@@ -1,12 +1,20 @@
 # Better Tab and Site-Wide Volume Control
 
-A Firefox desktop extension for setting per-site and per-tab volume. Firefox 140+ · Version 1.1.0 · Signed installer pending.
+A Firefox desktop extension for setting per-site and per-tab volume. Firefox 140+ · Version 1.1.0 · Mozilla-signed installer available.
 
 Set www.youtube.com to 50% and raise one tab to 80%. Other YouTube tabs stay at 50%, while unrelated sites keep their own levels.
 
 [Privacy](PRIVACY.md) · [Testing](TESTING.md) · [Architecture](ARCHITECTURE.md) · [Release plan](RELEASING.md)
 
-## Try it locally
+## Install in Firefox
+
+1. Download the [signed 1.1.0 XPI](https://github.com/MiMiMi-Mi-Mi/BetterTabAndSiteWideVolumeControl/releases/download/v1.1.0/BetterTabAndSiteWideVolumeControl-1.1.0.xpi) or visit [Releases](https://github.com/MiMiMi-Mi-Mi/BetterTabAndSiteWideVolumeControl/releases).
+2. In Firefox, open `about:addons`, select the gear menu, choose **Install Add-on From File** and select the downloaded XPI.
+3. Review the site permissions, confirm installation and reload any open media tabs. Save a site rule to keep it across restarts.
+
+If you used a temporary build, restart Firefox before installing. The source archives are for development. The [checksum](releases/SHA256SUMS) covers the original signed file.
+
+## Try the source locally
 
 1. Open `about:debugging#/runtime/this-firefox` and choose **Load Temporary Add-on**.
 2. Select `src/manifest.json` or the packaged extension ZIP. Reload any media tabs already open.
