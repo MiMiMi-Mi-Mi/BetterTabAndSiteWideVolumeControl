@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Better Tab and Site-Wide Volume Control settings</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="settings">
+    <header>
+      <img src="mark.svg" width="32" alt="" />
+      <strong>Better Tab and Site-Wide Volume Control</strong>
+    </header>
+    <h1>Site rules</h1>
+    <p role="status" id="notice"></p>
+    <main hidden>
+      <p>
+        Choose a starting volume for each website. A tab override takes priority until you reset it,
+        close the tab or change websites.
+      </p>
+      <section>
+        <form autocomplete="off">
+          <div class="fields">
+            <label>
+              Website
+              <input
+                type="text"
+                required
+                id="domain"
+                autocapitalize="off"
+                placeholder="www.youtube.com"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </label>
+            <label>
+              Volume (%)
+              <input type="number" id="amount" required min="0" max="300" value="50" />
+            </label>
+            <button class="primary">Save rule</button>
+          </div>
+          <p>
+            Exact hostname only. Pasting a link also works. Saving replaces any rule for that
+            hostname.
+          </p>
+          <label class="warning" hidden>
+            <input id="accept" type="checkbox" />
+            I understand that this boost applies on every visit. Loud sound can damage hearing, and
+            greater boost can cause clipping and distortion. Lower device volume first.
+          </label>
+        </form>
+      </section>
+      <div class="line">
+        <h2>
+          Saved websites
+          <span id="count"></span>
+        </h2>
+        <button id="clear" hidden>Delete all rules</button>
+      </div>
+      <section id="rules"></section>
+      <p>
+        Saved locally in Firefox. Unlisted sites use 100%. The percentage scales the player's own
+        volume. Some protected or third-party players only support a volume cap.
+      </p>
+      <p>
+        Rules stay in this Firefox profile. Only the hostname and volume are saved. The extension
+        sends no data to external servers.
+      </p>
+    </main>
+    <script src="policy.js"></script>
+    <script src="settings.js"></script>
+  </body>
+</html>

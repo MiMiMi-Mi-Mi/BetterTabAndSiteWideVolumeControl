@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Better Tab and Site-Wide Volume Control</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="popup">
+    <header>
+      <img src="mark.svg" alt="" width="28" />
+      <strong>
+        Better Tab and Site-Wide
+        <br />
+        Volume Control
+      </strong>
+      <button id="options">Settings ↗</button>
+    </header>
+    <main hidden>
+      <div class="line">
+        <strong id="host"></strong>
+        <small id="source"></small>
+      </div>
+      <section>
+        <div class="line">
+          <label for="slider">Tab volume</label>
+          <button id="reset">Use default</button>
+        </div>
+        <div class="meter">
+          <div>
+            <output for="slider"></output>
+            <b>%</b>
+          </div>
+          <div id="wave" aria-hidden="true"></div>
+        </div>
+        <input type="range" min="0" max="100" id="slider" />
+        <div class="presets">
+          <button data-n="0">Mute</button>
+          <button data-n="25">25%</button>
+          <button data-n="50">50%</button>
+          <button data-n="100">100%</button>
+        </div>
+        <label class="line boost">
+          Volume boost
+          <input type="checkbox" role="switch" id="boost" />
+        </label>
+        <p class="warning" hidden>
+          Up to 300%. Lower your device volume first. Loud sound can damage hearing. Higher gain can
+          cause clipping and distortion.
+        </p>
+      </section>
+      <p id="status" role="status"></p>
+      <button class="primary" id="save"></button>
+    </main>
+    <p id="notice" role="status"></p>
+    <script src="policy.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

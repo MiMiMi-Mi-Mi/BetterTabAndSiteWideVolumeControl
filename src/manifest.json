@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "name": "Better Tab and Site-Wide Volume Control",
+  "description": "Set a volume for each website, override individual tabs and boost quiet players up to 300%.",
+  "version": "1.1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cadence-volume-9b48b1@addons.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "content_security_policy": "default-src 'none'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
+  "permissions": ["storage", "https://*/*", "http://*/*"],
+  "icons": { "48": "mark.svg", "96": "mark.svg" },
+  "browser_action": {
+    "default_icon": "mark.svg",
+    "default_title": "Better Tab and Site-Wide Volume Control",
+    "default_popup": "popup.html"
+  },
+  "options_ui": { "page": "settings.html", "open_in_tab": true },
+  "background": { "scripts": ["policy.js", "rule-store.js", "background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "js": ["policy.js", "volume-cap.js", "audio.js"]
+    }
+  ]
+}

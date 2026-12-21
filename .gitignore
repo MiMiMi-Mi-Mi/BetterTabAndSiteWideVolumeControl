@@ -1,0 +1,9 @@
+*.zip
+*.xpi
+.env*
+web-ext-artifacts/
+node_modules/
+
+__pycache__/
+*.pyc
+*.bundle

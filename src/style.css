@@ -1,0 +1,328 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6fb;
+  --card: white;
+  --ink: #151c2d;
+  --sub: #5f687a;
+  --blue: #1264dc;
+  --soft: #e6efff;
+  --line: #e4e9f1;
+  --amber: #9d4900;
+  --warn: #fff2dc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101217;
+    --card: #1d2027;
+    --ink: #f4f6fd;
+    --sub: #afb7c8;
+    --blue: #79b5ff;
+    --soft: #233958;
+    --line: #333843;
+    --amber: #ffbd6a;
+    --warn: #392c20;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  --accent: var(--blue);
+}
+.popup {
+  width: 360px;
+  padding: 18px;
+}
+header,
+.line,
+.meter,
+.presets,
+.row,
+.fields,
+#wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header {
+  justify-content: start;
+  font-size: 17px;
+  letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+header button {
+  margin-left: auto;
+}
+section {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 4px 12px #17234506;
+  margin: 12px 0;
+}
+strong {
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+small,
+#count {
+  border-radius: 20px;
+  padding: 4px 10px;
+  background: var(--soft);
+  color: var(--blue);
+  font-weight: 600;
+  white-space: nowrap;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  color: var(--blue);
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px;
+  border-radius: 9px;
+}
+button:disabled {
+  color: var(--sub);
+  cursor: default;
+}
+button:hover:enabled {
+  background: var(--soft);
+}
+button.primary {
+  color: white;
+  background: #1264dc;
+  padding: 12px 16px;
+  border-radius: 13px;
+  font-size: 14px;
+}
+button.primary:enabled:hover {
+  background: #0b54c0;
+}
+button.primary:disabled {
+  color: var(--blue);
+  background: var(--soft);
+}
+.popup .primary {
+  width: 100%;
+}
+label {
+  font-weight: 600;
+  font-size: 13px;
+}
+/* Popup meter and playback controls */
+.meter {
+  margin: 9px 0 15px;
+}
+.meter > div:first-child {
+  display: flex;
+  align-items: baseline;
+  color: var(--accent);
+}
+output {
+  font-size: 54px;
+  font-weight: 640;
+  letter-spacing: -3px;
+  line-height: 1.2;
+}
+.meter b {
+  font-size: 24px;
+  margin-left: 4px;
+}
+#wave {
+  gap: 2px;
+}
+i {
+  border-radius: 4px;
+  background: var(--line);
+  width: 3px;
+}
+i.lit {
+  background: var(--accent);
+}
+.hot {
+  --accent: var(--amber);
+}
+input[type='range'] {
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  height: 26px;
+  background: none;
+  cursor: pointer;
+}
+input::-moz-range-thumb {
+  width: 21px;
+  height: 21px;
+  background: white;
+  border: 1px solid #0002;
+  box-shadow: 0 2px 6px #0003;
+  border-radius: 50%;
+}
+.presets {
+  margin: 12px 0 18px;
+}
+.presets button {
+  background: var(--bg);
+  color: var(--sub);
+  flex: 1;
+  padding: 8px 0;
+}
+.presets button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--blue);
+}
+.boost {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  cursor: pointer;
+}
+#boost {
+  appearance: none;
+  cursor: pointer;
+  margin: 0;
+  padding: 3px;
+  border-radius: 20px;
+  background: #9199aa;
+  width: 40px;
+  height: 24px;
+}
+#boost:before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 100%;
+}
+#boost:checked {
+  background: #1264dc;
+}
+#boost:checked:before {
+  transform: translateX(16px);
+}
+p {
+  color: var(--sub);
+  line-height: 1.55;
+}
+p:empty,
+[hidden] {
+  display: none !important;
+}
+.popup p {
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+#status {
+  margin: 0 0 12px;
+}
+.warning {
+  display: block;
+  color: var(--amber);
+  background: var(--warn);
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+/* Full-page site rule editor */
+.settings {
+  max-width: 740px;
+  margin: 6vh auto;
+  padding: 20px;
+  font-size: 15px;
+}
+h1 {
+  font-size: 38px;
+  letter-spacing: -1.6px;
+  margin: 30px 0 0;
+}
+h2 {
+  font-size: 19px;
+  margin-top: 32px;
+}
+#count {
+  font-size: 13px;
+  vertical-align: middle;
+}
+.settings section {
+  padding: 24px;
+}
+.fields {
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.fields label:first-child,
+.row strong {
+  flex: 1;
+  min-width: 140px;
+}
+.fields input {
+  display: block;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  width: 100%;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 7px;
+}
+#amount {
+  width: 105px;
+}
+form p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+form .warning {
+  margin-top: 14px;
+}
+.row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.row + .row {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.row button:last-child {
+  color: var(--sub);
+}
+#notice {
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+input[type='range']::-moz-range-track {
+  height: 7px;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--line) var(--fill));
+}
+
+.popup header strong {
+  font-size: 14px;
+  line-height: 1.22;
+  letter-spacing: -0.25px;
+  white-space: normal;
+}
+.settings header strong {
+  white-space: normal;
+  line-height: 1.25;
+}
